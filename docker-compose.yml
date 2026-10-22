@@ -1,0 +1,17 @@
+
+services:
+  auth-postgres:
+    image: postgres:16
+    container_name: mycommerce-auth-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: mycommerceauth
+      POSTGRES_PASSWORD: ${AUTH_POSTGRES_PASSWORD:?Set AUTH_POSTGRES_PASSWORD}
+      POSTGRES_DB: MyCommerceAuthDB
+    ports:
+      - "127.0.0.1:5434:5432"
+    volumes:
+      - auth_postgres_data:/var/lib/postgresql/data
+
+volumes:
+  auth_postgres_data:

@@ -1,0 +1,31 @@
+
+# macOS
+.DS_Store
+Icon?
+
+# .NET build outputs
+**/bin/
+**/obj/
+**/TestResults/
+**/coverage/
+
+# Editor files
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+
+# Secrets
+.env
+.env.*
+!.env.example
+secrets/
+**/secrets/
+
+# Logs and local data
+*.log
+logs/
+*.db
+*.sqlite
+*.sqlite3

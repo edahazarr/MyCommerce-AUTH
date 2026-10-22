@@ -1,0 +1,35 @@
+
+name: MyCommerce AUTH CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  auth:
+    name: Auth Build
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Restore dependencies
+        run: >
+          dotnet restore
+          MyCommerce.Auth.API/MyCommerce.Auth.API.csproj
+
+      - name: Build Auth
+        run: >
+          dotnet build
+          MyCommerce.Auth.API/MyCommerce.Auth.API.csproj
+          --configuration Release
+          --no-restore
